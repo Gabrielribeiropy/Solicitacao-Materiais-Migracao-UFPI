@@ -1,0 +1,28 @@
+[Unit]
+Description=Sistema de Solicitação de Materiais do CCN
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=materiais-ccn
+Group=materiais-ccn
+WorkingDirectory=/opt/materiais-ccn/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/materiais-ccn/materiais-ccn.env
+ExecStartPre=/usr/bin/node scripts/verificar-ambiente.mjs
+ExecStart=/usr/bin/node src/server.mjs
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

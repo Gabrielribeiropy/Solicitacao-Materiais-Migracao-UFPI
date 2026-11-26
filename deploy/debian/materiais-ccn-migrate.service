@@ -1,0 +1,18 @@
+[Unit]
+Description=Sistema de Materiais do CCN - aplicar migrações do PostgreSQL
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=materiais-ccn
+Group=materiais-ccn
+WorkingDirectory=/opt/materiais-ccn/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/materiais-ccn/materiais-ccn.env
+ExecStartPre=/usr/bin/node scripts/verificar-ambiente.mjs
+ExecStart=/usr/bin/node src/migrate.mjs
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

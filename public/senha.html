@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2a4a">
+<title>Criar ou redefinir senha · CCN/UFPI</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="gov-bar"><div class="gov-bar-inner"><span>Universidade Federal do Piauí</span><span>Centro de Ciências da Natureza</span></div></div>
+<header class="site-header"><div class="site-header-inner"><a class="brand" href="/usuario/login"><span class="seal">CCN</span><span class="brand-text"><small>Centro de Ciências da Natureza</small><b>Sistema de Solicitação de Materiais</b></span></a></div></header>
+<main class="login-shell">
+  <div class="login-box">
+    <section class="login-card">
+      <div id="set-area">
+        <span class="eyebrow">Acesso do setor</span>
+        <h1>Crie a senha do seu setor</h1>
+        <p class="muted">Este link foi gerado pela Direção do CCN e só pode ser usado uma vez. A senha deve ter pelo menos 10 caracteres.</p>
+        <form id="password-form" class="form-stack">
+          <label>Nova senha<input name="password" type="password" minlength="10" required autocomplete="new-password"></label>
+          <label>Confirmar senha<input name="confirmation" type="password" minlength="10" required autocomplete="new-password"></label>
+          <button class="primary wide">Salvar senha</button>
+          <p id="password-message" class="message" role="status"></p>
+        </form>
+      </div>
+      <div id="forgot-area" hidden>
+        <span class="eyebrow">Recuperação de acesso</span>
+        <h1>Esqueci minha senha</h1>
+        <p class="muted">A troca de senha é feita pela Direção do CCN. Peça um novo link ao CCN: com ele, você cadastra uma nova senha para o seu setor.</p>
+        <p class="notice">O link de nova senha vale 24 horas e só pode ser usado uma vez.</p>
+      </div>
+      <div class="login-links"><a href="/usuario/login">Voltar ao acesso</a></div>
+    </section>
+  </div>
+</main>
+<script src="/senha.js" defer></script>
+</body>
+</html>

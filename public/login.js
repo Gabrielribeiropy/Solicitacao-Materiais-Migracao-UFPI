@@ -1,0 +1,3 @@
+const form=document.querySelector('#login-form'),message=document.querySelector('#login-message'),audience=form.dataset.audience,home=audience==='master'?'/admin':'/usuario';
+fetch('/api/auth/session?audience='+audience).then(response=>response.ok?response.json():null).then(session=>{if(session?.role===audience)location.replace(home);});
+form.addEventListener('submit',async event=>{event.preventDefault();message.textContent='Entrando…';const response=await fetch('/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),audience})}),body=await response.json().catch(()=>({}));if(!response.ok){message.textContent=body.error||'Não foi possível entrar.';return;}location.replace(home);});

@@ -1,0 +1,3 @@
+// Celular com DDD e 9 na frente: formata enquanto digita como (86) 99999-9999.
+const formatMobile=value=>{const d=String(value).replace(/\D/g,'').replace(/^55(?=\d{11})/,'').slice(0,11);if(d.length<3)return d.length?`(${d}`:'';if(d.length<8)return `(${d.slice(0,2)}) ${d.slice(2)}`;return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;};
+document.addEventListener('input',event=>{const field=event.target;if(!field.matches?.('input[data-phone]'))return;field.value=formatMobile(field.value);field.setCustomValidity(field.value&&!/^\([1-9]{2}\) 9\d{4}-\d{4}$/.test(field.value)?'Informe DDD + celular com 9 na frente, ex.: (86) 99999-9999.':'');});

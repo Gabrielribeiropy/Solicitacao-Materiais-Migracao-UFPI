@@ -1,0 +1,9 @@
+[Unit]
+Description=Cópia diária do banco do Sistema de Materiais do CCN
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

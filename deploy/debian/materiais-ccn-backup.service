@@ -1,0 +1,17 @@
+[Unit]
+Description=Sistema de Materiais do CCN - cópia diária do PostgreSQL
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=materiais-ccn
+Group=materiais-ccn
+EnvironmentFile=/etc/materiais-ccn/materiais-ccn.env
+# Cópia local em formato custom, guardada por 30 dias. A TI deve levar uma cópia para fora da VM.
+ExecStart=/bin/sh -c 'pg_dump --format=custom --no-owner --file="/var/backups/materiais-ccn/materiais-$(date +%%Y%%m%%d-%%H%%M).dump" "$DATABASE_URL" && find /var/backups/materiais-ccn -name "*.dump" -mtime +30 -delete'
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/materiais-ccn

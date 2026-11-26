@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
+<title>Área do setor · Materiais CCN/UFPI</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="gov-bar"><div class="gov-bar-inner"><span>Universidade Federal do Piauí</span><span>Centro de Ciências da Natureza</span></div></div>
+<header class="site-header"><div class="site-header-inner">
+  <a class="brand" href="/usuario"><span class="seal">CCN</span><span class="brand-text"><small>Centro de Ciências da Natureza</small><b>Sistema de Solicitação de Materiais</b></span></a>
+  <div class="header-user"><span class="header-user-text"><b id="sector-title">Meu setor</b><small id="sector-responsible">Área do setor</small></span><span class="avatar" id="sector-avatar" aria-label="Responsável pelo setor">CC</span><button class="ghost small" id="open-tutorial" type="button">Tutorial</button><button class="secondary small" id="logout" type="button">Sair</button></div>
+</div></header>
+<nav class="tabs-bar" aria-label="Navegação do setor"><div class="tabs"><button data-tab="inicio" class="active">Início</button><button data-tab="historico">Meus pedidos</button><button data-tab="perfil">Meus dados</button></div></nav>
+
+<main class="container">
+  <div id="main-area">
+    <section class="greeting"><span class="eyebrow" id="greeting-sector">Área do setor</span><h1 id="greeting-title">Olá.</h1><p>Consulte as listas de materiais, acompanhe seus pedidos e verifique os comunicados do seu setor.</p></section>
+    <div id="sector-stats" class="stats"></div>
+
+    <section id="tab-inicio" class="tab active">
+      <article class="panel"><div class="panel-head"><div><h2>Listas para solicitação</h2><p>A Direção define os itens. Você informa apenas o saldo anterior e a quantidade necessária.</p></div></div><div class="table-wrap"><table class="table stack"><thead><tr><th>Lista</th><th>Referência</th><th>Prazo de envio</th><th>Situação</th><th class="actions">Ações</th></tr></thead><tbody id="current-types"></tbody></table></div></article>
+      <div class="grid-2">
+        <article class="panel" id="notices-panel"><div class="panel-head"><h2>Comunicados do setor <span id="unread-count" class="notice-count" hidden></span></h2><button class="ghost small" id="read-all" type="button" hidden>Marcar todos como lidos</button></div><div id="notifications" class="notice-list"></div><details class="notice-history" id="notice-history"><summary>Comunicados lidos <span id="notice-history-count"></span></summary><p class="muted">Os comunicados lidos ficam guardados aqui por 30 dias e depois são apagados.</p><div id="notice-history-list" class="notice-list"></div></details></article>
+        <article class="panel"><div class="panel-head"><div><h2>Prazos de envio</h2><p>Definidos pela Direção.</p></div><label style="min-width:110px">Ano<select id="calendar-user-year"></select></label></div><div class="table-wrap"><table class="table"><thead><tr><th>Mês</th><th>Expediente</th><th>Limpeza</th><th>Virtual</th></tr></thead><tbody id="calendar-user"></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section id="tab-historico" class="tab">
+      <article class="panel"><div class="panel-head"><div><h2>Meus pedidos</h2><p>Pedidos do seu setor em cada mês, com os PDFs enviados.</p></div></div><div class="toolbar"><label>Ano<select id="history-year"><option value="">Todos os anos</option></select></label><label>Mês<select id="history-month"><option value="">Todos os meses</option></select></label><span id="history-count" class="toolbar-count"></span></div><div class="table-wrap"><table class="table stack"><thead><tr><th>Protocolo</th><th>Lista</th><th>Referência</th><th>Situação</th><th class="actions">Ações</th></tr></thead><tbody id="user-history"></tbody></table></div></article>
+    </section>
+
+    <section id="tab-perfil" class="tab">
+      <article class="panel"><div class="panel-head"><div><h2>Responsáveis do setor</h2><p>Até duas pessoas podem cuidar dos pedidos do setor. Os dados do responsável principal saem nos PDFs.</p></div></div><div class="panel-body"><form id="profile-form" class="form-grid"><label>Setor<input name="sectorName" disabled></label><label>Bloco<input name="block" disabled></label><span class="form-section full">Responsável principal</span><label>Nome completo<input name="responsibleName" required></label><label>Vínculo<select name="responsibleRole"><option value="">Selecionar</option><option>Chefe do setor</option><option>Servidor efetivo</option><option>Terceirizado</option></select></label><label>SIAPE, quando servidor<input name="siape"></label><label>E-mail<input name="institutionalEmail" type="email" required></label><label>Celular (com DDD)<input name="phone" type="tel" inputmode="numeric" maxlength="15" placeholder="(86) 99999-9999" title="DDD + celular com 9 na frente" data-phone required></label><label>Responsável pela solicitação<input name="requestContact"></label><span class="form-section full">Segundo responsável (opcional)</span><label>Nome completo<input name="secondName"></label><label>Vínculo<select name="secondRole"><option value="">Selecionar</option><option>Chefe do setor</option><option>Servidor efetivo</option><option>Terceirizado</option></select></label><label>E-mail<input name="secondEmail" type="email"></label><label>Celular (com DDD)<input name="secondPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="(86) 99999-9999" title="DDD + celular com 9 na frente" data-phone></label><div class="full card-actions"><button class="primary">Salvar dados</button><p id="profile-message" class="message" role="status" style="margin:0"></p></div></form></div></article>
+    </section>
+  </div>
+
+  <section id="request-area" hidden>
+    <div class="request-head"><div><button class="secondary small back" id="back-dashboard" type="button">← Voltar</button><span class="eyebrow" id="request-type"></span><h1 id="request-title">Pedido</h1><div class="request-meta" id="request-status"></div></div></div>
+    <article id="locked-area" class="panel locked-box" hidden></article>
+    <article id="editable-area" class="panel">
+      <div id="request-notice" class="notice" hidden></div><div class="toolbar"><label class="grow">Pesquisar material<input id="product-search" type="search" placeholder="Nome ou código"></label><label class="agreement inline-check"><input type="checkbox" id="only-requested"> Só o que pedi</label><div class="card-actions"><button class="secondary small" id="repeat-previous" type="button">Repetir pedido anterior</button><button class="ghost small" id="zero-balance" type="button">Saldo 0 nos itens sem saldo</button></div></div>
+      <div class="table-wrap"><table class="table stack product-table"><thead><tr><th>Código</th><th>Material</th><th>Unidade</th><th class="num">Saldo anterior</th><th class="num">Quantidade</th></tr></thead><tbody id="products"></tbody></table></div>
+      <div class="panel-foot request-foot"><span><b id="selected-count">0 materiais</b> no pedido · <span class="autosave" id="autosave">salvo automaticamente</span></span><button class="primary" id="review-button" type="button">Revisar e enviar</button></div>
+    </article>
+  </section>
+</main>
+
+<dialog id="review-dialog" class="modal"><div class="modal-head"><div><span class="eyebrow">Conferência</span><h2>Revisar pedido</h2></div><button class="close" id="close-review" type="button" aria-label="Fechar">×</button></div><div class="modal-content"><div class="review-table"><table class="table"><thead><tr><th>Código</th><th>Material</th><th class="num">Saldo</th><th class="num">Qtd.</th></tr></thead><tbody id="review-items"></tbody></table></div><label class="agreement"><input id="confirm-request" type="checkbox"><span>Confirmo os dados e sei que não poderei alterar este envio. Qualquer correção deverá ser solicitada à Direção.</span></label><div class="card-actions"><button class="secondary" id="edit-review" type="button">Voltar e corrigir</button><button class="primary" id="submit-request" type="button">Enviar pedido</button></div><p id="review-message" class="message" role="status"></p></div></dialog>
+<dialog id="repeat-dialog" class="modal confirm-modal"><div class="modal-head"><div><span class="eyebrow">Repetir pedido anterior</span><h2 id="repeat-title">Pedido anterior</h2></div><button class="close" type="button" data-close-dialog="repeat-dialog" aria-label="Fechar">×</button></div><div class="modal-content" id="repeat-summary"></div></dialog>
+<div id="system-toast" class="system-toast" role="status" aria-live="polite" hidden></div>
+<script src="/tutorial.js" defer></script>
+<script src="/telefone.js" defer></script>
+<script src="/usuario/usuario.js" defer></script>
+</body>
+</html>
